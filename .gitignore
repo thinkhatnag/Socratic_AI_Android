@@ -1,0 +1,8 @@
+node_modules/
+uploads/
+.env.test
+.env.prod
+allure-results/
+allure-report/
+_results_/
+.ds_store
