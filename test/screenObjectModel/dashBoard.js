@@ -11,126 +11,151 @@ import allureReporter from "@wdio/allure-reporter";
 import BottomsheetScreen from "./bottomsheet.js";
 import RecordingScreenPage from "./recordingScreen.js";
 import PreRecordingPage from "./preRecording.js";
-import BottomSheetScreen from "./bottomsheet.js";
 import PracticeModeScreen from "./practiseMode.js";
 
 class DashBoardPage {
   // --- Sidebar ---
   get hamburger() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[1]/android.view.View[1]`,
+    );
   }
-  get profileAvatar() {
-    return $();
+  get notificatonAlertMsg() {
+    return $(
+      `android=new UiSelector().resourceId("com.android.permissioncontroller:id/permission_message")`,
+    );
   }
-  get dashBoard() {
-    return $();
-  }
-  get mainScroll() {
-    return $();
+  get notificationsAllowBtn() {
+    return $(
+      `android=new UiSelector().resourceId("com.android.permissioncontroller:id/permission_allow_button")`,
+    );
   }
 
-  // --- Dashboard Cards ---
-  get dashboardCardName() {
-    return $();
+  get mainScroll() {
+    return $(`android=new UiSelector().className("android.widget.ScrollView")`);
   }
-  get phone() {
-    return $();
-  }
+
   get callerOption() {
-    return $();
+    return $(`android=//android.widget.TextView[@text="+1 (516) 550-7579"]`);
   }
   get suppotMailOptionBtn() {
-    return $();
+    return $(`android=new UiSelector().text("support@formd.ai")`);
   }
 
   // --- Logout ---
   get logoutBtn() {
-    return $();
+    return $(`android=new UiSelector().text("Logout")`);
   }
   get logOutConfirmationText() {
-    return $();
+    return $(
+      `android=new UiSelector().text("Are you sure you want to Sign Out?")`,
+    );
   }
   get ok() {
-    return $();
+    return $(`android=new UiSelector().text("Ok")`);
   }
   get signOutCancel() {
-    return $();
+    return $(`android=new UiSelector().text("Cancel")`);
   }
   get signOutPopUpClose() {
-    return $();
+    return $(`android=new UiSelector().text("X")`);
   }
-  get dashBoardClose() {
-    return $();
+  async dismissHamburgerMenu() {
+    const ismenuclosee = await $(
+      `android=new UiSelector().description("Close navigation menu")`,
+    );
+    if (await ismenuclosee.isExisting()) {
+      await ismenuclosee.click();
+    } else {
+      console.log("Hamburger menu is already closed");
+    }
   }
-
   // --- Test Cases ---
   get startRandomCaseBtn() {
-    return $();
+    return $(`android=new UiSelector().text("START A RANDOM CASE")`);
   }
   get recommendedTestCasesScroll() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]/android.view.View[4]`,
+    );
   }
   get startTest() {
-    return $();
+    return $(`android=new UiSelector().text("Start Test")`);
   }
   get fullCaseScroll() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]/android.view.View[6]`,
+    );
   }
   get fullCaseViewMore() {
-    return $();
+    return $(`(//android.widget.TextView[@text="View More"])[1]`);
   }
   get fullCasePlayBtn() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]/android.view.View[6]/android.view.View[1]/android.view.View[5]/android.widget.Button`,
+    );
   }
   get physicalDiagnosisScroll() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]/android.view.View[8]`,
+    );
   }
   get physicalDiagnosisViewMore() {
-    return $();
+    return $(`(//android.widget.TextView[@text="View More"])[2]`);
   }
   get physicalDiagnosisPlayBtn() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]/android.view.View[8]/android.view.View[1]/android.view.View[5]/android.widget.Button`,
+    );
   }
   get singleStationScroll() {
-    return $();
-  }
-  get singleStationViewMore() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]/android.view.View[10]`,
+    );
   }
   get singleStationPlayBtn() {
-    return $();
+    return $(`~Navigate`);
   }
-
-  //--Bottom sheet--
-  get bottomSheet() {
-    return $();
+  get loginSuccessfulText() {
+    return $(`android=new UiSelector().text("Login Successful")`);
   }
 
   // --- TrainUp ---
   get practiseBtn() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[2]/android.view.View[2]/android.view.View`,
+    );
+  }
+  get currentPlanBtn() {
+    return $(`android=new UiSelector().text("Current Plan")`);
+  }
+  async getAvailableCredits() {
+    await this.currentPlanBtn.click();
+    const creditsElement = await $(
+      '//android.widget.TextView[@text="Total Available AI Credits"]/following-sibling::android.widget.TextView',
+    );
+
+    await creditsElement.waitForDisplayed({ timeout: 5000 });
+
+    const creditsText = await creditsElement.getText();
+    const credits = parseInt(creditsText, 10);
+
+    console.log("Available Credits:", credits);
+
+    return credits;
   }
 
   // --- Async methods (unchanged) ---
   async callerOptionVerification() {
     await verifyAndClick(this.hamburger);
-    await verifyAndClick(this.phone);
-    await verify(this.callerOption);
-    const phoneBundleId = "com.apple.Numbers";
-    const appState = await driver.execute("mobile: queryAppState", {
-      bundleId: phoneBundleId,
-    });
-    if (appState !== 4) {
-      allureReporter.addDescription(
-        "Call connection failed because no SIM card is present in the device."
-      );
-
+    await verifyAndClick(this.callerOption);
+    const phoneBundleId = "com.google.android.dialer";
+    const Package = await driver.getCurrentPackage();
+    if (Package !== phonePackage) {
       throw new Error(
-        `Phone (${phoneBundleId}) is not active. Current app state: ${appState}`
+        `phone app (${phonePackage}) is not active. Current package: ${Package}`,
       );
     }
-
-    allureReporter.addDescription("phone is active");
     console.log("phone is active");
     await driver.pause(5000);
     await driver.activateApp(process.env.BUNDLE_ID);
@@ -140,13 +165,13 @@ class DashBoardPage {
   async supportMailVerification() {
     await verifyAndClick(this.hamburger);
     await verifyAndClick(this.suppotMailOptionBtn);
-    const gmailBundleId = "com.google.Gmail";
-    const gmailAppState = await driver.execute("mobile: queryAppState", {
-      bundleId: gmailBundleId,
-    });
-    if (gmailAppState !== 4) {
+    const gmailBundleId = "com.google.android.gm";
+    const gmailCurrentPackage = await driver.getCurrentPackage();
+    if (gmailCurrentPackage !== gmailPackage) {
+      await driver.pause(5000);
+
       throw new Error(
-        `Gmail (${gmailBundleId}) is not active. Current app state: ${gmailAppState}`
+        `Gmail (${gmailPackage}) is not active. Current package: ${gmailCurrentPackage}`,
       );
     }
     console.log("Gmail is active");
@@ -156,76 +181,18 @@ class DashBoardPage {
 
   async logoutFunctinality() {
     await this.hamburger.click();
-    await this.logout.click();
+    await this.logoutBtn.click();
     await isExisting(this.logOutConfirmationText);
     await isExisting(this.signOutCancel);
     await this.ok.click();
   }
 
-  async dashBoardFlow() {
-    await verify(this.startRandomCaseBtn);
-    await swipe("left", this.recommendedTestCasesScroll);
-    await swipe("right", this.recommendedTestCasesScroll);
-    await swipe("left", this.fullCaseScroll);
-    await swipe("right", this.fullCaseScroll);
-    await swipe("left", this.physicalDiagnosisScroll);
-    await swipe("right", this.physicalDiagnosisScroll);
-    await swipe("up", this.mainScroll);
-    await swipe("left", this.singleStationScroll);
-    await swipe("right", this.singleStationScroll);
-    await swipe("down", this.mainScroll);
-    await swipe("down", this.mainScroll);
-  }
-
-  async selctRandomCase() {
-    await verifyAndClick(this.startRandomCaseBtn);
-  }
-
-  async selectRandomCase() {
-    await verifyAndClick(this.startTest);
-  }
-
-  async selectOption() {
-    let newcase = await this.startcaseBtn.isDisplayed;
-  }
-
-  get fullCaseElements() {
-    const el = [$(), $(), $(), $(), $()];
-    return el;
-  }
-
-  get physicalDiagnosisElemants() {
-    const el = [$(), $()];
-    return el;
-  }
-
-  async startFullCase() {
-    await verifyAndClick(this.fullCasePlayBtn);
-    await verifyAndClick(this.bottomSheet);
-    await ElementVisible(this.fullCaseElements);
-    await BottomsheetScreen.handleCase();
-  }
-
-  async startPD() {
-    await verifyAndClick(this.physicalDiagnosisPlayBtn);
-    await verifyAndClick(this.bottomSheet);
-    await ElementVisible(this.physicalDiagnosisElemants);
-    await BottomsheetScreen.handleCase();
-  }
-
-  async startSingleStation() {
-    await swipe("up", this.mainScroll);
-    await verifyAndClick(this.singleStationPlayBtn);
-  }
-
-  // -----------------------------------------------------Flows-----------------------------------------------------------
-  // -----------------------------------------------------
   async RecomendadCase(conversationTime) {
     await this.startTest.click();
     await findElement(
       "up",
-      PreRecordingPage.startCaseBtn,
-      PreRecordingPage.preRecordingScreenScrollView
+      PreRecordingPage.stationTaskText,
+      PreRecordingPage.preRecordingScreenScrollView,
     );
     await verifyAndClick(PreRecordingPage.startCaseBtn);
     await PreRecordingPage.handelCaseContext();
@@ -234,18 +201,35 @@ class DashBoardPage {
     await RecordingScreenPage.startConversation(conversationTime);
   }
 
-  async playRandomCase(conversationTime) {
+  async playRandomCase(timeout = 120000) {
     await verifyAndClick(this.startRandomCaseBtn);
-    await findElement(
-      "up",
-      PreRecordingPage.startCaseBtn,
-      PreRecordingPage.preRecordingScreenScrollView
-    );
-    await verifyAndClick(PreRecordingPage.startCaseBtn);
-    await PreRecordingPage.handelCaseContext();
+    await BottomsheetScreen.handleCase();
+    await waitForElement(PreRecordingPage.vitalSignsText);
+    const {
+      stationCount,
+      stationData,
+      caseDetails,
+      caseContext,
+      caseContextDisplayed,
+    } = await PreRecordingPage.getData();
+    if (!stationCount || stationCount === 0) {
+      console.error("playRandomCase: 0 stations. Aborting.");
+      allureReporter.addIssue(
+        "Station data could not be retrieved — case aborted",
+      );
+      return;
+    }
+    await PreRecordingPage.handlstartCase(caseContextDisplayed);
     await RecordingScreenPage.verifySesseccionbegin();
     await RecordingScreenPage.verifyConversationType();
-    await RecordingScreenPage.startConversation(conversationTime);
+    await RecordingScreenPage.startConversation(
+      stationCount,
+      stationData,
+      caseDetails,
+      caseContext,
+      timeout,
+    );
+    return stationCount;
   }
 
   async playFullCase(time) {
@@ -253,8 +237,8 @@ class DashBoardPage {
     await BottomSheetScreen.handleCase();
     await findElement(
       "up",
-      PreRecordingPage.startCaseBtn,
-      PreRecordingPage.preRecordingScreenScrollView
+      PreRecordingPage.stationTaskText,
+      PreRecordingPage.preRecordingScreenScrollView,
     );
     await PreRecordingPage.startCaseBtn.click();
     await PreRecordingPage.handelCaseContext();
@@ -268,8 +252,8 @@ class DashBoardPage {
     await BottomSheetScreen.handleCase();
     await findElement(
       "up",
-      PreRecordingPage.startCaseBtn,
-      PreRecordingPage.preRecordingScreenScrollView
+      PreRecordingPage.stationTaskText,
+      PreRecordingPage.preRecordingScreenScrollView,
     );
     await PreRecordingPage.startCaseBtn.click();
     await PreRecordingPage.handelCaseContext();
@@ -285,8 +269,8 @@ class DashBoardPage {
     await PracticeModeScreen.playBtn.click();
     await findElement(
       "up",
-      PreRecordingPage.startCaseBtn,
-      PreRecordingPage.preRecordingScreenScrollView
+      PreRecordingPage.stationTaskText,
+      PreRecordingPage.preRecordingScreenScrollView,
     );
     await PreRecordingPage.startCaseBtn.click();
     await PreRecordingPage.handelCaseContext();

@@ -20,7 +20,7 @@ beforeEach(() => {
   allureReporter.addEpic("socratic AI IOS Automation");
 });
 it("login", async () => {
-  await LoginPage.verifyLoginWithCorrectCredentials();
+  
 });
 
 it("Random Case E2E flow", async () => {

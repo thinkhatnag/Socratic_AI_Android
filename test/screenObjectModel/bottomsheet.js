@@ -8,30 +8,34 @@ import PreRecordingPage from "./preRecording.js";
 
 class BottomSheetScreen {
   get continueBtn() {
-    return $();
+    return $(
+      `//android.widget.TextView[@text="Continue"]`,
+    );
   }
   get discardAndRetakeBtn() {
-    return $();
+    return $(
+      `//android.widget.TextView[@text="Discard & Retake"]`,
+    );
   }
   get bottomSheetClose() {
-    return $();
+    return $(`android = new UiSelector().text("X")`);
   }
   get cancelBtn() {
-    return $();
+    return $(
+      `new UiSelector().text("Cancel")`,
+    );
   }
   get startCaseBtn() {
-    return $();
-  }
-  get openBottomsheet() {
-    return $();
+    return $(
+      `android = new UiSelector().text("Start Case")`,
+    );
   }
   get retakeBtn() {
-    return $();
+    return $(`android =new UiSelector().text("Retake")`);
   }
 
   async handleCase() {
-    await this.openBottomsheet.click();
-    const stationsCount = await $$();
+    const stationsCount = await $$(`android = `);
     if (await isExisting(this.discardAndRetakeBtn)) {
       await this.discardAndRetakeBtn.click();
     } else if (await isExisting(this.retakeBtn)) {
@@ -43,20 +47,19 @@ class BottomSheetScreen {
   }
 
   async caseSelection() {
-    await this.openBottomsheet.click();
-    const circuitCaseSlist = await $$();
+    const circuitCaseSlist = await $$(`android = `);
     const totalElements = circuitCaseSlist.length;
     console.log(`Total elements found: ${totalElements}`);
     if (totalElements <= 1) {
       console.log(
-        "Not enough elements to perform selection. Skipping execution."
+        "Not enough elements to perform selection. Skipping execution.",
       );
       return;
     }
     const selectCount = Math.floor(Math.random() * (totalElements - 1)) + 1;
     console.log(`Selecting ${selectCount} elements`);
     const shuffledIndexes = [...Array(totalElements).keys()].sort(
-      () => Math.random() - 0.5
+      () => Math.random() - 0.5,
     );
 
     for (let i = 0; i < selectCount; i++) {
@@ -72,7 +75,6 @@ class BottomSheetScreen {
   }
 
   async handlecircuits() {
-    await this.openBottomsheet.click();
     if (await isExisting(this.discardAndRetakeBtn)) {
       await this.discardAndRetakeBtn.click();
       const count = await this.caseSelection();

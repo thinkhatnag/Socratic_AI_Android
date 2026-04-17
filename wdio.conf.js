@@ -5,24 +5,21 @@ const { removeSync } = fsExtra; // Destructure removeSync
 import { exec } from "child_process";
 import allureReporter from "@wdio/allure-reporter";
 import dotenv from "dotenv";
-import { getEnvironmentData } from "worker_threads";
-
 const env = process.env.TEST_ENV; // must be set via bash command
 dotenv.config({ path: `.env.${env}` });
-
 console.log(`Running tests in '${env}' environment`);
-
 EventEmitter.defaultMaxListeners = 50;
 
 export const config = {
   //
   // ====================
+
   // Runner Configuration
   // ====================
   // WebdriverIO supports running e2e tests as well as unit and component tests.
   host: "localhost",
   port: 4723,
-  path: "/wd/hub",
+  path: "/",
   // user: "nagsubbarayudu_E8hVDT",
   // key:"qYppkWwqYqWpGEbxwen6",
   //
@@ -43,9 +40,9 @@ export const config = {
   // Default specs (runs when no --suite is passed)
   specs: [
     "./test/spec/Test.spec.js",
-    // "./test/spec/smoke/smokeTest.js"
+    // "./test/spec/login.spec.js"
+    // "./test/spec/forgotPassword.spec.js",
   ],
-
   exclude: [
     // './test/specs/**/excluded.spec.js'
   ],
@@ -84,9 +81,7 @@ export const config = {
       "appium:newCommandTimeout": 1200000,
       "appium:connectionTimeout": 120000,
       "appium:sessionOverride": true,
-      // "appium:autoGrantPermissions": true,
       "appium:forceAppLaunch": true,
-
       "appium:appWaitActivity": "*",
       "appium:adbExecTimeout": 50000,
       // "appium:disableWindowAnimation": true,
@@ -94,6 +89,7 @@ export const config = {
       "appium:uiautomator2ServerInstallTimeout": 60000,
     },
   ],
+
   //
   // ===================allu
   // Test Configurations
@@ -150,7 +146,6 @@ export const config = {
         },
       },
     ],
-    
   ],
 
   // Framework you want to run your specs with.
@@ -214,10 +209,26 @@ export const config = {
    * @param {object} _config wdio configuration object
    * @param {Array.<Object>} _capabilities list of capabilities details
    */
-  // onPrepare: function (_config, _capabilities) {
-  //     console.log('Cleaning up old allure results...');
-  //     removeSync('./allure-results'); // Automatically remove old results
-  // },
+  onPrepare: async function (_config, _capabilities) {
+    console.log("Cleaning up old allure results...");
+    removeSync("./allure-results");
+
+    // Kill any existing Appium processes before starting
+    return new Promise((resolve) => {
+      exec("pkill -f appium", (err) => {
+        if (err) {
+          console.log("No existing Appium processes found");
+        } else {
+          console.log("✅ Killed existing Appium processes");
+        }
+        // Wait 2 seconds before continuing to let processes fully terminate
+        setTimeout(() => {
+          console.log("Ready to start new Appium session");
+          resolve();
+        }, 2000);
+      });
+    });
+  },
   /**
    * Gets executed before a worker process is spawned and can be used to initialize specific service
    * for that worker as well as modify runtime environments in an async fashion.
@@ -274,9 +285,6 @@ export const config = {
    * Function to be executed before a test (in Mocha/Jasmine) starts.
    */
   beforeTest(test) {
-    // parent and suite can be set here or inside your test file
-
-    // Segrigate Positive or Negative automatically
     const name = test.title.toLowerCase();
 
     const negativeWords = [
@@ -323,7 +331,7 @@ export const config = {
       allureReporter.addAttachment(
         "Screenshot on Failure",
         Buffer.from(screenshot, "base64"),
-        "image/png"
+        "image/png",
       );
     }
   },
@@ -376,8 +384,9 @@ export const config = {
    * @param {Array.<Object>} capabilities list of capabilities details
    * @param {Array.<String>} specs List of spec file paths that ran
    */
-  // afterSession: function (config, capabilities, specs) {
-  // },
+  afterSession: function (config, capabilities, specs) {
+    console.log("Session cleanup completed");
+  },
   /**
    * Gets executed after all workers got shut down and the process is about to exit. An error
    * thrown in the onComplete hook will result in the test run failing.
@@ -398,21 +407,11 @@ export const config = {
       });
     });
 
-    exec(`allure open`, (err) => {
-      if (err)
-        console.error("⚠️ Failed to open Allure report automatically:", err);
-      else console.log("🌐 Allure report opened in browser");
-    });
-
-    // const reportPath = "./reports/html-reports/report.html";
-    // if (!fs.existsSync(reportPath)) {
-    //   console.warn("⚠️ No HTML report found, did tests run?");
-    // } else {
-    //   exec(`open ${reportPath}`, (err) => {
-    //     if (err)
-    //       console.error("⚠️ Failed to open HTML report automatically:", err);
-    //     else console.log(`🌐 HTML report opened: ${reportPath}`);
-    //   });
+    // exec(`allure open`, (err) => {
+    //   if (err)
+    //     console.error("⚠️ Failed to open Allure report automatically:", err);
+    //   else console.log("🌐 Allure report opened in browser");
+    // });
   },
 
   /**

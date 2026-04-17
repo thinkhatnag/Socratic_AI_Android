@@ -15,339 +15,389 @@ import FeedBackScreen from "./feedBack.js";
 class PracticeModeScreen {
   // ---------- Top navigation ----------
   get dashBoardBtn() {
-    return $("");
+    return $(
+      `android=//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[2]/android.view.View[1]`,
+    );
   }
-  get assignmentsBtn() {
-    return $("");
+  get practiseModeTitle() {
+    return $(`(//android.widget.TextView[@text="Practice"])[2]`);
   }
-  get searchField() {
-    return $("");
+  get searchBtn() {
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]`,
+    );
+  }
+  get searchFieldBtn() {
+    return $(`android=//android.widget.EditText/android.view.View[1]`);
+  }
+  get searchCancelBtn() {
+    return $(`~Close search`);
+  }
+  get selectAllBtn() {
+    return $(`android=new UiSelector().text("Select All")`);
+  }
+  get searchEditField() {
+    return $(`android =new UiSelector().className("android.widget.EditText")`);
   }
   get casesBtn() {
-    return $("");
+    return $(`android=new UiSelector().text("Cases")`);
   }
   get circuitsBtn() {
-    return $("");
+    return $(`android=new UiSelector().text("Circuits")`);
   }
   get circuitsSearchField() {
-    return $("");
+    return $(`android=new UiSelector().className("android.widget.EditText")`);
   }
 
   // ---------- ScrollViews ----------
   get caseTypeScroollView() {
-    return $("");
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[1]`,
+    );
   }
   get practiceScrrenscroll() {
-    return $("");
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[2]`,
+    );
   }
 
-  // ---------- Action buttons ----------
-  get scoreCardBtn() {
-    return $("");
-  }
-  get searchBtn() {
-    return $("");
-  }
-  get filterBtn() {
-    return $("");
-  }
   get fullcaseBtn() {
-    return $("");
+    return $(`android=new UiSelector().text("Full Cases")`);
   }
   get physicalDiognosisCasesBtn() {
-    return $("");
+    return $(`android=new UiSelector().text("Physical Diagnosis")`);
   }
   get singStationCaseBtn() {
-    return $("");
+    return $(`android=new UiSelector().text("Single Station Cases")`);
   }
   get playBtn() {
-    return $("");
+    return $(`(//android.view.View[@content-desc="Play"])[1]`);
   }
 
   // ---------- Bottom sheet ----------
   get continueBtn() {
-    return $("");
+    return $(`android=new UiSelector().text("Continue")`);
   }
   get discardAndRetakeBtn() {
-    return $("");
+    return $(`android=new UiSelector().text("Discard & Retake")`);
   }
   get bottomSheetClose() {
-    return $("");
+    return $(`android=new UiSelector().text("X")`);
   }
   get cancelBtn() {
-    return $("");
+    return $(`android=new UiSelector().text("X")`);
   }
   get startCase() {
-    return $("");
+    return $(`android=new UiSelector().text("Start Case")`);
   }
-  get openBottomsheet() {
-    return $("");
-  }
+
   get retakeBtn() {
-    return $("");
+    return $(`android=new UiSelector().text("Retake")`);
   }
 
   // ---------- Sections ----------
   get focusedHistory() {
-    return $("");
+    return $(`android=new UiSelector().text("Focused History")`);
   }
   get physcicalExamination() {
-    return $("");
+    return $(`android=new UiSelector().text("Physical Examination")`);
   }
   get assessment() {
-    return $("");
+    return $(`android=new UiSelector().text("Assessment")`);
   }
   get diagnosticTests() {
-    return $("");
+    return $(`android=new UiSelector().text("Diagnostic Tests")`);
   }
   get soapNote() {
-    return $("");
+    return $(`android=new UiSelector().text("SOAP Note")`);
+  }
+  get professionalisms() {
+    return $(`android=new UiSelector().text("Professionalism")`);
+  }
+  get patientEducation() {
+    return $(`android=new UiSelector().text("Patient Education")`);
+  }
+  get procesures() {
+    return $(`android=new UiSelector().text("Procedures")`);
   }
 
   // ---------- Checkbox ----------
   get checkboxSelected() {
-    return $("");
+    return $(`android=`);
+  }
+  async checktheElement(element) {
+    await element.click();
   }
   get checkBoxUnselected() {
-    return $("");
+    return $(
+      `android=new UiSelector().className("android.widget.CheckBox").instance(0)`,
+    );
   }
 
   // ---------- Filters ----------
-  get searchCancel() {
-    return $("");
+  get filterBtn() {
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[1]/android.view.View[3]`,
+    );
+  }
+  get filtersearchCancel() {
+    return $(
+      `//android.view.ViewGroup/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[1]`,
+    );
   }
   get clearSelectionBtn() {
-    return $("");
+    return $(`android=new UiSelector().text("Clear Selection")`);
   }
   get filterscrollView() {
-    return $("");
+    return $(
+      `//android.view.ViewGroup/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[3]`,
+    );
   }
   get filterApplyBtn() {
-    return $("");
+    return $(`android=new UiSelector().className("android.widget.Button")`);
   }
-  get selectAllBtn() {
-    return $("");
-  }
+
   get adultReconstructiveOrthopedics() {
-    return $("");
+    return $(
+      `android=new UiSelector().text("Adult Reconstructive Orthopedics")`,
+    );
   }
   get allergy() {
-    return $("");
+    return $(`android=new UiSelector().text("Allergy")`);
   }
   get allergyOrImmunology() {
-    return $("");
+    return $(`android=new UiSelector().text("Allergy Or Immunology")`);
   }
   get anesthesiology() {
-    return $("");
+    return $(`android=new UiSelector().text("Anesthesiology")`);
   }
   get cardiology() {
-    return $("");
+    return $(`android=new UiSelector().text("Cardiology")`);
   }
   get cardiovascularSurgery() {
-    return $("");
+    return $(`android=new UiSelector().text("Cardiovascular Surgery")`);
   }
   get colonAndRectalSurgery() {
-    return $("");
+    return $(`android=new UiSelector().text("Colon And Rectal Surgery")`);
   }
   get criticalCare() {
-    return $("");
+    return $(`android=new UiSelector().text("Critical Care")`);
   }
   get dentistry() {
-    return $("");
+    return $(`android=new UiSelector().text("Dentistry")`);
   }
   get dermatology() {
-    return $("");
+    return $(`android=new UiSelector().text("Dermatology")`);
   }
   get diagnosticRadiology() {
-    return $("");
+    return $(`android=new UiSelector().text("Diagnostic Radiology")`);
   }
   get emergencyMedicine() {
-    return $("");
+    return $(`android=new UiSelector().text("Emergency Medicine")`);
   }
   get endocrinologyDiabetesAndMetabolism() {
-    return $("");
+    return $(
+      `android=new UiSelector().text("Endocrinology Diabetes And Metabolism")`,
+    );
   }
   get endodontist() {
-    return $("");
+    return $(`android=new UiSelector().text("Endodontist")`);
   }
   get familyPractice() {
-    return $("");
+    return $(`android=new UiSelector().text("Family Practice")`);
   }
   get footAndAnkleOrthopedics() {
-    return $("");
+    return $(`android=new UiSelector().text("Foot And Ankle Orthopedics")`);
   }
   get gastroenterology() {
-    return $("");
+    return $(`android=new UiSelector().text("Gastroenterology")`);
   }
   get generalDentistry() {
-    return $("");
+    return $(`android=new UiSelector().text("General Dentistry")`);
   }
   get generalPractice() {
-    return $("");
+    return $(`android=new UiSelector().text("General Practice")`);
   }
   get geriatricMedicineIM() {
-    return $("");
+    return $(`android=new UiSelector().text("Geriatric Medicine IM")`);
   }
   get gynecologicOncology() {
-    return $("");
+    return $(`android=new UiSelector().text("Gynecologic Oncology")`);
   }
   get gynecology() {
-    return $("");
+    return $(`android=new UiSelector().text("Gynecology")`);
   }
   get hematology() {
-    return $("");
+    return $(`android=new UiSelector().text("Hematology")`);
   }
   get hematologyOrOncology() {
-    return $("");
+    return $(`android=new UiSelector().text("Hematology Or Oncology")`);
   }
   get hospitalist() {
-    return $("");
+    return $(`android=new UiSelector().text("Hospitalist")`);
   }
   get immunology() {
-    return $("");
+    return $(`android=new UiSelector().text("Immunology")`);
   }
   get infectiousDiseases() {
-    return $("");
+    return $(`android=new UiSelector().text("Infectious Diseases")`);
   }
   get infertility() {
-    return $("");
+    return $(`android=new UiSelector().text("Infertility")`);
   }
   get internalMedicine() {
-    return $("");
+    return $(`android=new UiSelector().text("Internal Medicine")`);
   }
   get interventionalCardiology() {
-    return $("");
+    return $(`android=new UiSelector().text("Interventional Cardiology")`);
   }
   get medicalOncology() {
-    return $("");
+    return $(`android=new UiSelector().text("Medical Oncology")`);
   }
   get neonatology() {
-    return $("");
+    return $(`android=new UiSelector().text("Neonatology")`);
   }
   get nephrology() {
-    return $("");
+    return $(`android=new UiSelector().text("Nephrology")`);
   }
   get neurologicalSurgery() {
-    return $("");
+    return $(`android=new UiSelector().text("Neurological Surgery")`);
   }
   get neurology() {
-    return $("");
+    return $(`android=new UiSelector().text("Neurology")`);
   }
   get nuclearMedicine() {
-    return $("");
+    return $(`android=new UiSelector().text("Nuclear Medicine")`);
   }
   get nutrition() {
-    return $("");
+    return $(`android=new UiSelector().text("Nutrition")`);
   }
   get obstetrics() {
-    return $("");
+    return $(`android=new UiSelector().text("Obstetrics")`);
   }
   get obstetricsOrGynecology() {
-    return $("");
+    return $(`android=new UiSelector().text("Obstetrics Or Gynecology")`);
   }
   get occupationalMedicine() {
-    return $("");
+    return $(`android=new UiSelector().text("Occupational Medicine")`);
   }
   get ophthalmology() {
-    return $("");
+    return $(`android=new UiSelector().text("Ophthalmology")`);
   }
   get optometrist() {
-    return $("");
+    return $(`android=new UiSelector().text("Optometrist")`);
   }
   get oralAndMaxillofacialPathology() {
-    return $("");
+    return $(
+      `android=new UiSelector().text("Oral And Maxillofacial Pathology")`,
+    );
   }
   get oralSurgery() {
-    return $("");
+    return $(`android=new UiSelector().text("Oral Surgery")`);
   }
   get orthodontics() {
-    return $("");
+    return $(`android=new UiSelector().text("Orthodontics")`);
   }
   get otolaryngology() {
-    return $("");
+    return $(`android=new UiSelector().text("Otolaryngology")`);
   }
   get painMedicine() {
-    return $("");
+    return $(`android=new UiSelector().text("Pain Medicine")`);
   }
   get pathology() {
-    return $("");
+    return $(`android=new UiSelector().text("Pathology")`);
   }
   get pediatricCardiology() {
-    return $("");
+    return $(`android=new UiSelector().text("Pediatric Cardiology")`);
   }
   get pediatricDermatology() {
-    return $("");
+    return $(`android=new UiSelector().text("Pediatric Dermatology")`);
   }
   get pediatricOrthopaedicSurgery() {
-    return $("");
+    return $(`android=new UiSelector().text("Pediatric Orthopaedic Surgery")`);
   }
   get pediatrics() {
-    return $("");
+    return $(`android=new UiSelector().text("Pediatrics")`);
   }
   get pedodontist() {
-    return $("");
+    return $(`android=new UiSelector().text("Pedodontist")`);
   }
   get periodontics() {
-    return $("");
+    return $(`android=new UiSelector().text("Periodontics")`);
   }
   get physicalMedicineAndRehabilitation() {
-    return $("");
+    return $(
+      `android=new UiSelector().text("Physical Medicine And Rehabilitation")`,
+    );
   }
   get plasticSurgery() {
-    return $("");
+    return $(`android=new UiSelector().text("Plastic Surgery")`);
   }
   get podiatry() {
-    return $("");
+    return $(`android=new UiSelector().text("Podiatry")`);
   }
   get pReview_Of_Systemsthodontist() {
-    return $("");
+    return $(`android=new UiSelector().text("Prosthodontist")`);
   }
   get psychiatry() {
-    return $("");
+    return $(`android=new UiSelector().text("Psychiatry")`);
   }
   get pulmonaryMedicine() {
-    return $("");
+    return $(`android=new UiSelector().text("Pulmonary Medicine")`);
   }
   get radiationOncology() {
-    return $("");
+    return $(`android=new UiSelector().text("Radiation Oncology")`);
   }
   get radiology() {
-    return $("");
+    return $(`android=new UiSelector().text("Radiology")`);
   }
   get reproductiveEndocrinology() {
-    return $("");
+    return $(`android=new UiSelector().text("Reproductive Endocrinology")`);
   }
   get rheumatology() {
-    return $("");
+    return $(`android=new UiSelector().text("Rheumatology")`);
   }
   get spineSurgery() {
-    return $("");
+    return $(`android=new UiSelector().text("Spine Surgery")`);
   }
   get sportsMedicine() {
-    return $("");
+    return $(`android=new UiSelector().text("Sports Medicine")`);
   }
   get surgeryGeneral() {
-    return $("");
+    return $(`android=new UiSelector().text("Surgery General")`);
   }
   get surgicalOncology() {
-    return $("");
+    return $(`android=new UiSelector().text("Surgical Oncology")`);
   }
   get urology() {
-    return $("");
+    return $(`android=new UiSelector().text("Urology")`);
   }
   get vascularSurgery() {
-    return $("");
+    return $(`android=new UiSelector().text("Vascular Surgery")`);
   }
   get singleScrollView() {
-    return $("");
+    return $(
+      `android=new UiScrollable(new UiSelector().scrollable(true).instance(0))`,
+    );
   }
 
   // ---------- All methods exactly as original ----------
+  async creditsUsed() {
+    const requiredCredits = await $(
+      '//android.widget.TextView[@text="AI Credits :"]/following-sibling::android.widget.TextView[1]',
+    );
+    const value = await requiredCredits.getText();
+    console.log("Required Credits:", value);
+    return value;
+  }
   async getRandomSpecialty() {
-    await BottomSheetScreen.openBottomsheet.click();
-    const scrollView = await $("");
+    const scrollView = await $(
+      `//android.view.ViewGroup/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[3]`,
+    );
     await scrollView.waitForDisplayed({ timeout: 5000 });
-    const buttons = await scrollView.$$("");
+    const buttons = await scrollView.$$(
+      `//android.view.ViewGroup/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[3]/android.view.View`,
+    );
     if (buttons.length === 0) {
       throw new Error("No buttons found inside the ScrollView!");
     }
@@ -357,15 +407,19 @@ class PracticeModeScreen {
     const text = await button.getAttribute("name");
     await button.click();
     console.log(
-      `Clicked button index ${text} inside the ScrollView ${randomIndex}`
+      `Clicked button index ${text} inside the ScrollView ${randomIndex}`,
     );
     return text;
   }
 
   async selectRandomStation() {
-    const scrollView = await $("");
+    const scrollView = await $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[2]`,
+    );
     await scrollView.waitForDisplayed({ timeout: 5000 });
-    const buttons = await scrollView.$$("");
+    const buttons = await scrollView.$$(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[2]/android.view.View`,
+    );
     if (buttons.length === 0) {
       throw new Error("No buttons found inside the ScrollView!");
     }
@@ -380,9 +434,13 @@ class PracticeModeScreen {
   }
 
   async getAllStationNames() {
-    const scrollView = await $("");
+    const scrollView = await $(
+      `android=//android.view.ViewGroup/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[3]`,
+    );
     await scrollView.waitForDisplayed({ timeout: 5000 });
-    const buttons = await scrollView.$$("");
+    const buttons = await scrollView.$$(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[2]/android.view.View`,
+    );
     if (buttons.length === 0) {
       throw new Error("No stations found inside the ScrollView");
     }
@@ -410,7 +468,7 @@ class PracticeModeScreen {
 
       console.log(`Starting flow for station: ${stationName}`);
 
-      const stationBtn = await $("");
+      const stationBtn = await $(`android=`);
       if (!(await stationBtn.isDisplayed())) {
         await findElement("up", stationBtn, this.singleScrollView);
       }
@@ -421,7 +479,7 @@ class PracticeModeScreen {
       await findElement(
         "up",
         PreRecordingPage.startCaseBtn,
-        PreRecordingPage.preRecordingScreenScrollView
+        PreRecordingPage.preRecordingScreenScrollView,
       );
       await PreRecordingPage.startCaseBtn.click();
       await PreRecordingPage.handelCaseContext();
@@ -442,14 +500,14 @@ class PracticeModeScreen {
   }
 
   get startCircuitBtn() {
-    return $("");
+    return $(`(//android.widget.TextView[@text="Start Circuit"])[2]`);
   }
 
   async selectSingleStation() {
     await findElement(
       "left",
       this.singStationCaseBtn,
-      this.caseTypeScroollView
+      this.caseTypeScroollView,
     );
     await this.singStationCaseBtn.click();
     await this.selectRandomStation();
@@ -475,18 +533,18 @@ class PracticeModeScreen {
       await this.filterBtn.click();
       await this.searchField.click();
       const filtereElement = await this.getRandomSpecialty();
-      await this.searchField.setValue(filtereElement);
-      const el = await $("");
+      await this.searchEditField.setValue(filtereElement);
+      const el = await $(`android=new UiSelector().text${filtereElement}`);
       await verifyAndClick(el);
-      await this.searchField.clearValue();
+      await this.searchEditField.clearValue();
       await this.filterApplyBtn.click();
       if (await isExisting(this.nocaseFounDTxt)) {
         console.error(
-          "No cases found for the selected filter. Clearing selection and trying another filter."
+          "No cases found for the selected filter. Clearing selection and trying another filter.",
         );
         await this.filterBtn.click();
         await verifyAndClick(this.clearSelectionBtn);
-        await this.searchField.clearValue();
+        await this.searchEditFieldx.clearValue();
         continue;
       }
     }
@@ -498,7 +556,20 @@ class PracticeModeScreen {
     await verifyAndClick(this.clearSelectionBtn);
     await this.elementSelected(count);
   }
+  async selectStationByName(stationName) {
+    const scrollView = await $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View[1]/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]/android.view.View[2]`,
+    );
+    await scrollView.waitForDisplayed({ timeout: 5000 });
 
+    const stationBtn = await $(``);
+
+    if (!(await stationBtn.isDisplayed())) {
+      await findElement("up", stationBtn, this.singleScrollView);
+    }
+    await stationBtn.click();
+    console.log(`Selected station: ${stationName}`);
+  }
   async selectCircuit() {
     await verifyAndClick(this.circuitsBtn);
     const count = await BottomSheetScreen.handlecircuits();
@@ -512,7 +583,7 @@ class PracticeModeScreen {
     await findElement(
       "up",
       PreRecordingPage.startCaseBtn,
-      PreRecordingPage.preRecordingScreenScrollView
+      PreRecordingPage.preRecordingScreenScrollView,
     );
     await PreRecordingPage.startCaseBtn();
     await PreRecordingPage.handelCaseContext();
@@ -528,7 +599,7 @@ class PracticeModeScreen {
     await findElement(
       "up",
       PreRecordingPage.startCaseBtn,
-      PreRecordingPage.preRecordingScreenScrollView
+      PreRecordingPage.preRecordingScreenScrollView,
     );
     await PreRecordingPage.startCaseBtn();
     await PreRecordingPage.handelCaseContext();
@@ -543,7 +614,7 @@ class PracticeModeScreen {
     await findElement(
       "up",
       PreRecordingPage.startCaseBtn,
-      PreRecordingPage.preRecordingScreenScrollView
+      PreRecordingPage.preRecordingScreenScrollView,
     );
     await PreRecordingPage.startCaseBtn();
     await PreRecordingPage.handelCaseContext();

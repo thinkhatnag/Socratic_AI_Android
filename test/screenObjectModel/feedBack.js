@@ -8,37 +8,69 @@ import {
   verifyAndClick,
   verify,
 } from "../../helper/helper";
+const FEEDBACK_TAB_NAMES = [
+  "Score",
+  "Rubric Score",
+  "Expert Approach",
+  "EPA & OPA Competencies",
+  "Clinical Reasoning Evaluation",
+  "Communication",
+  "Self Reflection",
+  "Next Steps",
+];
 
 class FeedBackScreen {
   get backBtn() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[1]`,
+    );
   }
   get caseDetailsAndTranscriptBtn() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]/android.widget.Button`,
+    );
   }
   get gotoCasesBtn() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[3]/android.widget.Button`,
+    );
   }
   get gotoCircuitsBtn() {
     return $();
   }
   get rubricsBtn() {
-    return $();
+    return $(`//android.widget.TextView[@text="Rubric Score"]`);
   }
   get score() {
-    return $();
+    return $(`//android.widget.TextView[@text="Score"]`);
   }
   get stationScrollView() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[1]/android.view.View`,
+    );
   }
   get resultTypeScrollView() {
-    return $();
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View[2]`,
+    );
   }
+  get resultTypeScrollViewForSingleStation() {
+    return $(
+      `//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.view.View`,
+    );
+  }
+
   get nextStationBtn() {
-    return $();
+    return $(`android=new UiSelector().text("Go to next station")`);
   }
   get nextCaseBtn() {
-    return $();
+    return $(`android=new UiSelector().text("Go to Next Case")`);
+  }
+  get feedbackContentScrollView() {
+    return $(`//android.widget.ScrollView`);
+  }
+  get feedbackContentScrollViewForSingleStation() {
+    return $(`//android.widget.ScrollView`);
   }
 
   async getStationList(scrollableElementName) {
@@ -54,51 +86,89 @@ class FeedBackScreen {
     return { count: names.length, names: names };
   }
 
-  async handleFeedBackReport(scrollableElementName, bottomSheetCount) {
-    const { names, count } = await this.getStationList(scrollableElementName);
-    if (bottomSheetCount == count) {
+  async extractTabContent(stationCount) {
+    const feedbackContentScroll =
+      stationCount === 1
+        ? this.resultTypeScrollView
+        : this.feedbackContentScrollView;
+    try {
+      const textElements = await feedbackContentScroll.$$(
+        "//android.widget.TextView",
+      );
+      const parts = [];
+      for (const el of textElements) {
+        const text = await el.getText();
+        if (text && text.trim()) {
+          parts.push(text.trim());
+        }
+      }
+      return parts.join("\n");
+    } catch (e) {
+      console.warn("Text extraction failed:", e.message);
+      return "";
+    }
+  }
+  async handleFeedBackReport(scrollableElementName, stationCount) {
+    const { names: rawNames, count: feedbackCount } = await this.getStationList(
+      scrollableElementName,
+    );
+    const names = [...new Set(rawNames)];
+    if (!names || names.length === 0) {
+      allureReporter.addIssue(
+        "No station names found — feedback report skipped",
+      );
+      return;
+    }
+    if (stationCount === feedbackCount) {
       allureReporter.addDescription(
-        "we Have verified the stattions/cases count in Feedback Screen and Bottomsheet are matching"
+        "Station/case count matches between Feedback Screen and Bottomsheet",
       );
     } else {
       allureReporter.addIssue(
-        "Station/ Cases count in Feedback Screen and Bottomsheet are not matching"
+        `Mismatch: expected ${stationCount}, found ${feedbackCount}`,
       );
     }
-    const firstElement = await $();
-    await findElement("right", firstElement, this.stationScrollView);
-    await firstElement.click();
-
-    for (const name of names) {
-      const el = await $();
-      await findElement("left", el, this.stationScrollView); // scroll to element
-      await el.click();
-
-      await this.score.click();
-      const scoreScreenshot = await browser.takeScreenshot();
-      allureReporter.addAttachment(
-        "Rubrics Screenshot",
-        Buffer.from(scoreScreenshot, "base64"),
-        "image/png"
-      );
-      await this.rubricsBtn.click();
-      const rubricsScreenshot = await browser.takeScreenshot();
-      allureReporter.addAttachment(
-        "Rubrics Screenshot",
-        Buffer.from(rubricsScreenshot, "base64"),
-        "image/png"
-      );
+    const tabScrollView =
+      stationCount === 1
+        ? this.resultTypeScrollViewForSingleStation
+        : this.resultTypeScrollView;
+    const stationLoopLimit = Math.min(names.length, stationCount);
+    for (let i = 0; i < stationLoopLimit; i++) {
+      const name = names[i];
+      const stationEl = await $(`//android.widget.TextView[@text="${name}"]`);
+      await findElement("left", stationEl, this.stationScrollView);
+      await stationEl.click();
+      for (let j = 0; j < FEEDBACK_TAB_NAMES.length; j++) {
+        const tabName = FEEDBACK_TAB_NAMES[j];
+        const tabEl = await $(`//android.widget.TextView[@text="${tabName}"]`);
+        await findElement("left", tabEl, tabScrollView);
+        await tabEl.click();
+        await browser.pause(1000);
+        const extractedText = await this.extractTabContent(stationCount);
+        const label = `${name} — ${tabName}`;
+        if (!extractedText) {
+          allureReporter.addIssue(`No content in ${label}`);
+        } else {
+          allureReporter.addAttachment(
+            `${label} — Text`,
+            Buffer.from(extractedText, "utf-8"),
+            "text/plain",
+          );
+        }
+        const screenshot = await browser.takeScreenshot();
+        allureReporter.addAttachment(
+          `${label} — Screenshot`,
+          Buffer.from(screenshot, "base64"),
+          "image/png",
+        );
+      }
     }
-    await findElement("right", firstElement, this.stationScrollView);
-    await firstElement.click();
   }
-
   async feedbackScreenFlow(count) {
     await waitForElement(this.caseDetailsAndTranscriptBtn);
     await this.handleFeedBackReport(this.stationScrollView, count);
     await validate(this.rubricsBtn);
   }
-
   async backNavigationToDashBoard() {
     await waitForElement(this.caseDetailsAndTranscriptBtn);
     if (await isExisting(this.gotoCasesBtn)) {

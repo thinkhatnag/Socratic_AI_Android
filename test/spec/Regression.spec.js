@@ -43,7 +43,6 @@ it("Recommended cases E2E Flow", async () => {
 it("Random Case E2E flow", async () => {
   await DashBoardPage.playRandomCase(120000);
   await RecordingScreenPage.endStationScenario(120000);
-
   await FeedBackScreen.feedbackScreenFlow();
   await FeedBackScreen.backNavigationToDashBoard();
   await validate(DashBoardPage.hamburger);
